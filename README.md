@@ -4,9 +4,29 @@
 
 *An interactive atlas of moral reasoning and political philosophy.*
 
-🌐 **[Live Demo · 在线体验 ↗](https://7astra.github.io/justice-atlas/)**　·　[项目源码](https://github.com/7astra/justice-atlas)　·　[开源许可](#开源许可)
+> [!NOTE]
+> **🌐 Live Demo · 在线体验**
+>
+> [打开 Justice Atlas 交互式图谱 ↗](https://7astra.github.io/justice-atlas/)
+>
+> 直接在浏览器中浏览课程章节、推理关系与哲学流派。
 
-<sub>12 个主题章节　·　交互式推理图谱　·　哲学流派总览</sub>
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <h2>12</h2>
+      <strong>主题章节</strong>
+    </td>
+    <td align="center" width="33%">
+      <h2>5</h2>
+      <strong>类图谱节点</strong>
+    </td>
+    <td align="center" width="33%">
+      <h2>∞</h2>
+      <strong>思考与连接</strong>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -18,23 +38,42 @@ Justice Atlas 是一个围绕哈佛大学 Michael Sandel 教授公开课程 *Jus
 
 ## 🧩 图谱内容
 
-| 模块 | 内容 |
-|---|---|
-| **章节图谱** | 以 12 个主题章节组织课程内容，呈现案例、直觉、冲突、理论与追问 |
-| **论证关系** | 展示观点之间的推导、反例、挑战、对照与假设变体 |
-| **哲学流派** | 从整体视角梳理不同的正义进路与哲学立场 |
-| **交互探索** | 通过节点展开、关系高亮与类型筛选查看知识结构 |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📚 章节图谱</h3>
+      <p>以 12 个主题章节组织课程内容，沿着案例、直觉、冲突、理论与追问逐步展开。</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔗 论证关系</h3>
+      <p>呈现观点之间的推导、反例、挑战、对照与假设变体，帮助理解论证如何形成。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧠 哲学流派</h3>
+      <p>从整体视角梳理不同的正义进路与哲学立场，比较它们对具体问题的回应。</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🖱️ 交互探索</h3>
+      <p>通过节点展开、关系高亮与类型筛选查看知识结构，在不同章节和观点之间切换。</p>
+    </td>
+  </tr>
+</table>
 
 ## 🧭 开始探索
 
-1. 在页面顶部选择 EP 01–EP 12，进入对应章节。
-2. 点击图谱节点，查看内容说明及相关节点。
-3. 使用节点筛选，查看案例、直觉、冲突、理论或追问。
-4. 打开「流派总览」，比较不同哲学立场及其论证路径。
+| 步骤 | 操作 |
+|---|---|
+| **01 · 选择章节** | 在页面顶部选择 EP 01–EP 12，进入对应主题 |
+| **02 · 展开节点** | 点击图谱卡片，查看内容说明及相关节点 |
+| **03 · 切换筛选** | 按案例、直觉、冲突、理论或追问筛选节点 |
+| **04 · 比较观点** | 打开「流派总览」，查看不同哲学立场及其论证路径 |
 
-可以从 EP 01 开始，沿着电车难题、桥上推人与器官移植等案例逐步展开，再进入「流派总览」查看不同理论的整体脉络。
-
-**[🌐 进入 Justice Atlas 在线版 ↗](https://7astra.github.io/justice-atlas/)**
+> [!TIP]
+> **推荐浏览路径**
+>
+> 从 EP 01 开始，沿着电车难题、桥上推人与器官移植等案例逐步展开，再进入「流派总览」查看不同理论的整体脉络。
 
 ## 🧠 项目方法
 
@@ -69,3 +108,9 @@ Justice Atlas 是一个围绕哈佛大学 Michael Sandel 教授公开课程 *Jus
 ## ℹ️ 项目说明
 
 Justice Atlas 是一个独立的个人学习与开放知识项目，与 Harvard University 及 Michael Sandel 教授没有官方隶属、合作或背书关系。课程及其他第三方材料的权利归其各自权利人所有。
+
+---
+
+<p align="center">
+  <sub>Justice Atlas · Explore ideas, trace arguments, compare perspectives.</sub>
+</p>
