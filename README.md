@@ -1,49 +1,82 @@
-# Justice Atlas｜正义思想图谱
+# 🧭 Justice Atlas｜正义思想图谱
 
-**An open, interactive reasoning atlas for Michael Sandel's Harvard course *Justice*.**
+<p align="center">
+  <strong>Explore ideas. Trace arguments. Question justice.</strong><br/>
+  把哲学问题拆开看，让观点之间的联系浮现出来。
+</p>
 
-一个关于正义、道德哲学与政治思想的开放式交互知识项目。
+<p align="center">
+  <a href="https://7astra.github.io/justice-atlas/">
+    <img src="https://img.shields.io/badge/🌐_Live_Demo-立即探索图谱-28675B?style=for-the-badge" alt="Live Demo — 立即探索图谱" />
+  </a>
+</p>
 
-## 项目简介 | About
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-64748b?style=flat-square" alt="Code license: MIT" /></a>
+  <a href="LICENSE-CONTENT"><img src="https://img.shields.io/badge/Original_Content-CC_BY_4.0-64748b?style=flat-square" alt="Original content license: CC BY 4.0" /></a>
+</p>
 
-Justice Atlas 是一个基于哈佛大学 Michael Sandel 教授公开课程《Justice》的个人学习与知识整理项目。
+---
 
-项目将课程内容整理为结构化的推理图谱，通过可视化节点、论证关系和哲学观点，帮助读者理解不同思想之间的联系、冲突与演进。
+> **如果牺牲一个人能拯救五个人，这样做就一定正当吗？**
+>
+> 为什么拨动电车方向盘可以接受，亲手把一个人推下桥却让人犹豫？
+>
+> 同一个道德难题，换一个情境，为什么我们的判断就变了？
 
-这不仅是一份课程笔记，更希望成为一个可以探索、质疑和持续完善的开放知识资源。
+哲学不只是记住某位思想家的结论，也是在案例、直觉、反例与论证之间不断追问。**Justice Atlas** 希望把这种思考过程变成一张可以亲自探索的地图。
 
-## 为什么创建这个项目 | Motivation
+## 🚀 先体验，再了解
 
-长时间的视频课程往往难以形成完整的知识框架。
+**[打开 Justice Atlas 在线图谱 →](https://7astra.github.io/justice-atlas/)**
 
-观看者可能需要反复观看，才能逐渐理解不同哲学观点之间的联系。
+无需安装，打开网页即可探索。
 
-我希望通过推理图谱，将复杂的哲学论证转化为更容易探索的结构，让学习者能够：
+## 🗺️ 这是一张怎样的地图？
 
-- 快速建立课程的整体认知。
-- 理解一个观点是如何推导出来的。
-- 比较不同哲学家的立场。
-- 追踪案例、论证、反驳与结论之间的关系。
-- 在已有知识结构上继续思考和提出问题。
+Justice Atlas 是一个基于哈佛大学 Michael Sandel 教授公开课程 *Justice* 的个人学习与知识整理项目。
 
-## 项目内容 | Contents
+它不是简单地把视频内容变成文字，而是尝试把课程中的问题、案例、道德直觉、哲学立场和反驳关系组织成结构化的推理图谱，帮助读者看见：
 
-目前围绕课程的12个主题章节进行整理，主要包括：
+- 一个观点是怎样从具体案例中推导出来的；
+- 相似的情境为什么会引发不同的道德判断；
+- 不同哲学理论如何回应同一个问题；
+- 一种立场会遇到什么反例、挑战与追问。
 
-- **课程推理图谱**：展示哲学问题、案例、论证及其关联。
-- **哲学进路总览**：理解福利、自由、美德与共同善等主要正义进路。
-- **哲学家思想坐标**：通过解释性定位探索不同思想立场。
-- **哲学观点比较**：将不同理论应用于具体道德与公共议题。
+## 🔎 你可以怎样探索？
 
-项目内容仍在持续审校和完善中。
+| 从这里开始 | 你会看到什么 |
+|---|---|
+| **章节推理** | 沿着 12 个主题章节，追踪案例、直觉、冲突、理论与追问 |
+| **点击节点** | 展开卡片详情，并高亮与它相邻的推理节点 |
+| **筛选节点** | 只看案例、直觉、冲突、理论或追问，换一种方式梳理思路 |
+| **流派总览** | 从整体视角比较不同的正义进路与哲学立场 |
 
-## 如何使用 | How to Use
+**一个小建议：** 可以先从 EP 01 开始。跟着“电车难题 → 桥上推人 → 器官移植”的案例变化，观察自己的道德直觉如何受到挑战；再切换到「流派总览」，看看不同理论会怎样回应这些问题。
 
-项目采用交互式网页形式。
+## 🧩 项目包含什么？
 
-读者可以通过章节导航浏览课程，点击推理节点查看详细解释，并探索不同观点之间的联系。
+- **12 个主题章节**：围绕课程内容建立连续的学习路径。
+- **交互式推理图谱**：用节点呈现案例、直觉、冲突、理论与追问。
+- **论证关系**：呈现推导、反例、挑战、对照与假设变体。
+- **哲学进路总览**：从福利、自由、美德与共同善等角度理解正义问题。
+- **比较与思考**：把不同理论放回具体道德与公共议题中检验。
 
-## 参考来源 | Sources
+## 💡 为什么创建这个项目？
+
+长时间的视频课程往往难以形成完整的知识框架。观看者可能需要反复观看，才能逐渐理解不同哲学观点之间的联系。
+
+我希望通过推理图谱，把复杂的哲学论证转化为更容易探索的结构：不只知道“结论是什么”，也能看见“为什么会走到这个结论”，以及“它还能受到什么质疑”。
+
+这是一份持续完善的个人学习成果，也希望成为一个可以被他人检验、补充和再创作的开放知识资源。
+
+## 🤝 一起完善这张地图
+
+如果你发现内容错误、来源缺失、推理关系值得商榷，或者有更好的交互建议，欢迎通过 [GitHub Issues](https://github.com/7astra/justice-atlas/issues) 提出。
+
+不同的理解和质疑，本身就是哲学探索的一部分。
+
+## 📚 参考来源
 
 本项目主要参考：
 
@@ -53,24 +86,24 @@ Justice Atlas 是一个基于哈佛大学 Michael Sandel 教授公开课程《Ju
 
 项目内容包含个人整理、归纳和分析。具体第三方资料的来源及版权归属以相应标注为准。
 
-## 开源许可 | License
+## ⚖️ 开源许可
 
 本项目采用分层授权：
 
-- **软件代码**：MIT License，详见 `LICENSE`。
-- **原创知识整理内容**：Creative Commons Attribution 4.0 International（CC BY 4.0），详见 `LICENSE-CONTENT`。
+- **软件代码**：MIT License，详见 [LICENSE](LICENSE)。
+- **原创知识整理内容**：Creative Commons Attribution 4.0 International（CC BY 4.0），详见 [LICENSE-CONTENT](LICENSE-CONTENT)。
 - **第三方材料**：不属于上述授权范围，仍受其各自版权及许可条款约束。
 
-欢迎在遵守相应许可证的前提下使用、修改、传播和再创作本项目原创内容。
+使用原创内容时，请遵守 CC BY 4.0 的署名要求；使用或修改软件代码时，请遵守 MIT License。
 
-## 免责声明 | Disclaimer
+## ℹ️ 独立项目声明
 
-Justice Atlas 是一个独立的个人学习与开放知识项目。
-
-本项目与 Harvard University 及 Michael Sandel 教授没有官方隶属、合作或背书关系。
-
-课程及其他第三方材料的权利归其各自权利人所有。
+Justice Atlas 是一个独立的个人学习与开放知识项目，与 Harvard University 及 Michael Sandel 教授没有官方隶属、合作或背书关系。课程及其他第三方材料的权利归其各自权利人所有。
 
 ---
 
-**Justice Atlas — Explore ideas. Trace arguments. Question justice.**
+<p align="center">
+  <strong>Justice Atlas</strong><br/>
+  <em>Explore ideas. Trace arguments. Question justice.</em><br/>
+  从一个问题出发，沿着论证，继续追问。
+</p>
