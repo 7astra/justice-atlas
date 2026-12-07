@@ -126,7 +126,8 @@
   /* 推理画布与 SVG 语义连线 */
   .canvas { position: relative; min-height: 260px; }
   .svg-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
-  .edge-path { fill: none; stroke: #B8B0A0; stroke-width: 1.75; transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s; }
+  .edge-halo { fill: none; stroke: var(--bg); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.96; }
+  .edge-path { fill: none; stroke: #B8B0A0; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s; }
   .edge-path.dashed { stroke-dasharray: 5 4; stroke: #C08E88; }
   .edge-path.active { stroke: #2B5B84; stroke-width: 2.5; opacity: 1 !important; }
   .edge-path.dashed.active { stroke: #A63232; stroke-width: 2.5; opacity: 1 !important; }
@@ -182,11 +183,17 @@
   }
   .node-title { font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ink); }
   .node-toggle {
-    flex: 0 0 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border);
-    background: var(--card); color: var(--ink-muted); font-size: 15px; line-height: 22px;
-    text-align: center; transition: transform 0.22s;
+    flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--card); color: var(--ink-muted);
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .node.expanded .node-toggle { transform: rotate(45deg); color: var(--ink); }
+  .node-toggle::before {
+    content: ""; width: 7px; height: 7px; margin-top: -3px;
+    border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor;
+    transform: rotate(45deg); transition: transform 0.22s ease;
+  }
+  .node.expanded .node-toggle { color: var(--ink); }
+  .node.expanded .node-toggle::before { transform: translateY(3px) rotate(225deg); }
   .node-brief { margin-top: 6px; font-size: 13px; color: var(--ink-body); }
   .node-detail-wrap {
     display: grid; grid-template-rows: 0fr;
@@ -952,7 +959,7 @@
             const srcHtml = n.src ? `<span class="src-badge">${n.src}</span>` : '';
             return `<article id="${n.id}" class="node t-${n.t}" data-t="${n.t}" tabindex="0" role="button" aria-expanded="false">` +
               `<div class="node-top"><div><div class="node-meta"><span class="node-badge">${n.b}</span>${srcHtml}</div><h3 class="node-title">${n.h}</h3></div>` +
-              `<span class="node-toggle">+</span></div>` +
+              `<span class="node-toggle" aria-hidden="true"></span></div>` +
               `<p class="node-brief">${n.s}</p>` +
               `<div class="node-detail-wrap"><div class="node-detail-inner"><div class="node-detail">${n.d}</div></div></div>` +
             `</article>`;
@@ -1015,76 +1022,161 @@
         n.classList.toggle('hl', Boolean((focusId && rel.has(n.id)) || (st.filter !== 'all' && n.dataset.t === st.filter)));
       });
 
+      const localRect = (el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          left: r.left - cRect.left, right: r.right - cRect.left,
+          top: r.top - cRect.top, bottom: r.bottom - cRect.top,
+          width: r.width, height: r.height
+        };
+      };
+      const nodeEls = Array.from($('ep-content').querySelectorAll('.node'));
+      const nodeRects = new Map(nodeEls.map((el) => [el, localRect(el)]));
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      const cubicPoint = (curve, t) => {
+        const mt = 1 - t;
+        return {
+          x: mt * mt * mt * curve.p0.x + 3 * mt * mt * t * curve.c1.x + 3 * mt * t * t * curve.c2.x + t * t * t * curve.p3.x,
+          y: mt * mt * mt * curve.p0.y + 3 * mt * mt * t * curve.c1.y + 3 * mt * t * t * curve.c2.y + t * t * t * curve.p3.y
+        };
+      };
+      const curveHitsNode = (curve, rect, pad = 9) => {
+        for (let i = 1; i < 24; i++) {
+          const point = cubicPoint(curve, i / 24);
+          if (point.x >= rect.left - pad && point.x <= rect.right + pad &&
+              point.y >= rect.top - pad && point.y <= rect.bottom + pad) return true;
+        }
+        return false;
+      };
+      const curveD = (c) => `M ${c.p0.x} ${c.p0.y} C ${c.c1.x} ${c.c1.y}, ${c.c2.x} ${c.c2.y}, ${c.p3.x} ${c.p3.y}`;
+
       ep.edges.forEach(([a, b, style]) => {
         const elA = $(a), elB = $(b);
         if (!elA || !elB) return;
-        const toLocalRect = (rect) => ({
-          left: rect.left - cRect.left,
-          right: rect.right - cRect.left,
-          top: rect.top - cRect.top,
-          bottom: rect.bottom - cRect.top,
-          width: rect.width,
-          height: rect.height
-        });
-        const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-        const aRect = toLocalRect(elA.getBoundingClientRect());
-        const bRect = toLocalRect(elB.getBoundingClientRect());
+        const aRect = nodeRects.get(elA), bRect = nodeRects.get(elB);
+        if (!aRect || !bRect) return;
+
         const centerAX = (aRect.left + aRect.right) / 2;
         const centerAY = (aRect.top + aRect.bottom) / 2;
         const centerBX = (bRect.left + bRect.right) / 2;
         const centerBY = (bRect.top + bRect.bottom) / 2;
         const verticalOverlap = Math.min(aRect.bottom, bRect.bottom) - Math.max(aRect.top, bRect.top);
         const sameRow = verticalOverlap > 0 && Math.abs(aRect.top - bRect.top) < 40;
-        let d;
+        const obstacles = nodeEls
+          .filter((el) => el !== elA && el !== elB)
+          .map((el) => nodeRects.get(el))
+          .filter(Boolean);
+
+        let d, curve, sourceY, targetY, direction;
 
         if (sameRow) {
-          // 同排节点：从相对的左右边缘连接，避免穿过节点卡片。
           const leftToRight = centerBX >= centerAX;
-          const x1 = leftToRight ? aRect.right : aRect.left;
-          const x2 = leftToRight ? bRect.left - 5 : bRect.right + 5;
+          const x1 = leftToRight ? aRect.right + 7 : aRect.left - 7;
+          const x2 = leftToRight ? bRect.left - 12 : bRect.right + 12;
           const y1 = centerAY, y2 = centerBY;
           const span = Math.abs(x2 - x1);
-          const bend = Math.min(24, span * 0.32);
-          const direction = leftToRight ? 1 : -1;
-          d = `M ${x1} ${y1} C ${x1 + direction * bend} ${y1}, ${x2 - direction * bend} ${y2}, ${x2} ${y2}`;
+          const bend = Math.min(30, Math.max(12, span * 0.3));
+          const sign = leftToRight ? 1 : -1;
+          curve = {
+            p0: { x: x1, y: y1 },
+            c1: { x: x1 + sign * bend, y: y1 },
+            c2: { x: x2 - sign * bend, y: y2 },
+            p3: { x: x2, y: y2 }
+          };
+
+          const collisions = obstacles.filter((r) => curveHitsNode(curve, r));
+          if (collisions.length) {
+            const topLane = Math.min(aRect.top, bRect.top, ...collisions.map((r) => r.top)) - 14;
+            const bottomLane = Math.max(aRect.bottom, bRect.bottom, ...collisions.map((r) => r.bottom)) + 14;
+            const laneY = Math.abs(y1 - topLane) + Math.abs(y2 - topLane) <=
+              Math.abs(y1 - bottomLane) + Math.abs(y2 - bottomLane) ? topLane : bottomLane;
+            const signY = laneY < y1 ? -1 : 1;
+            const turn = Math.min(24, Math.max(10, Math.abs(laneY - y1) * 0.35));
+            d = `M ${x1} ${y1} C ${x1} ${y1 + signY * turn}, ${x1 + sign * turn} ${laneY}, ${x1 + sign * turn} ${laneY} L ${x2 - sign * turn} ${laneY} C ${x2 - sign * turn} ${laneY}, ${x2} ${y2 - signY * turn}, ${x2} ${y2}`;
+          } else {
+            d = curveD(curve);
+          }
         } else {
-          // 跨行节点：先判断上下关系，再优先使用两张卡片的水平重叠区域。
           const targetBelow = centerBY >= centerAY;
-          const y1 = targetBelow ? aRect.bottom : aRect.top;
-          const y2 = targetBelow ? bRect.top - 5 : bRect.bottom + 5;
+          direction = targetBelow ? 1 : -1;
+          sourceY = targetBelow ? aRect.bottom + 7 : aRect.top - 7;
+          targetY = targetBelow ? bRect.top - 12 : bRect.bottom + 12;
           const overlapLeft = Math.max(aRect.left, bRect.left);
           const overlapRight = Math.min(aRect.right, bRect.right);
           const overlapWidth = overlapRight - overlapLeft;
-          let x1, x2, c1x, c2x;
+          let x1, x2;
 
-          if (overlapWidth > 0) {
-            // 有水平重叠：在重叠区内选择共同锚点，形成短而自然的上下连线。
-            const inset = Math.min(10, overlapWidth * 0.2);
+          if (overlapWidth > 28) {
+            const inset = Math.min(16, overlapWidth * 0.22);
             const sharedX = clamp((centerAX + centerBX) / 2, overlapLeft + inset, overlapRight - inset);
             x1 = sharedX;
             x2 = sharedX;
-            const drift = clamp((centerBX - centerAX) * 0.08, -18, 18);
-            c1x = x1 + drift;
-            c2x = x2 + drift;
           } else {
-            // 无水平重叠：从彼此相向的角点出发，以贝塞尔曲线平滑跨越横向间距。
-            const leftToRight = centerBX >= centerAX;
-            x1 = leftToRight ? aRect.right : aRect.left;
-            x2 = leftToRight ? bRect.left : bRect.right;
-            const dx = x2 - x1;
-            c1x = x1 + dx * 0.34;
-            c2x = x2 - dx * 0.34;
+            const toRight = centerBX >= centerAX;
+            x1 = toRight ? aRect.right - 14 : aRect.left + 14;
+            x2 = toRight ? bRect.left + 14 : bRect.right - 14;
           }
 
-          const direction = targetBelow ? 1 : -1;
-          const verticalGap = Math.abs(y2 - y1);
-          const bendY = Math.max(18, Math.min(72, verticalGap * 0.46));
-          d = `M ${x1} ${y1} C ${c1x} ${y1 + direction * bendY}, ${c2x} ${y2 - direction * bendY}, ${x2} ${y2}`;
+          const gap = Math.max(24, Math.abs(targetY - sourceY));
+          const bendY = Math.min(58, Math.max(16, gap * 0.42));
+          const dx = x2 - x1;
+          curve = {
+            p0: { x: x1, y: sourceY },
+            c1: { x: x1 + dx * 0.18, y: sourceY + direction * bendY },
+            c2: { x: x2 - dx * 0.18, y: targetY - direction * bendY },
+            p3: { x: x2, y: targetY }
+          };
+
+          const collisions = obstacles.filter((r) => curveHitsNode(curve, r));
+          if (collisions.length) {
+            const firstHit = collisions[0];
+            const candidates = [firstHit.left - 14, firstHit.right + 14]
+              .filter((laneX) => laneX > 10 && laneX < w - 10)
+              .map((laneX) => {
+                const blocked = obstacles.some((r) =>
+                  laneX > r.left - 10 && laneX < r.right + 10 &&
+                  r.bottom > Math.min(sourceY, targetY) && r.top < Math.max(sourceY, targetY)
+                );
+                return {
+                  laneX,
+                  blocked,
+                  cost: Math.abs(x1 - laneX) + Math.abs(x2 - laneX) + Math.abs(laneX - (x1 + x2) / 2) * 0.18
+                };
+              })
+              .sort((u, v) => (Number(u.blocked) - Number(v.blocked)) || (u.cost - v.cost));
+
+            let laneX = candidates.find((c) => !c.blocked)?.laneX;
+            if (laneX == null) {
+              const outer = [12, w - 12].map((x) => ({
+                x,
+                blocked: obstacles.some((r) =>
+                  x > r.left - 8 && x < r.right + 8 &&
+                  r.bottom > Math.min(sourceY, targetY) && r.top < Math.max(sourceY, targetY)
+                ),
+                cost: Math.abs(x1 - x) + Math.abs(x2 - x)
+              })).sort((u, v) => (Number(u.blocked) - Number(v.blocked)) || (u.cost - v.cost));
+              laneX = outer[0].x;
+            }
+
+            const routeX1 = clamp(laneX, aRect.left + 14, aRect.right - 14);
+            const routeX2 = clamp(laneX, bRect.left + 14, bRect.right - 14);
+            const turn = Math.min(24, Math.max(10, gap * 0.18));
+            const approachY = sourceY + direction * turn;
+            const exitY = targetY - direction * turn;
+            d = `M ${routeX1} ${sourceY} C ${routeX1} ${approachY}, ${laneX} ${approachY}, ${laneX} ${sourceY + direction * turn * 1.45} L ${laneX} ${targetY - direction * turn * 1.45} C ${laneX} ${exitY}, ${routeX2} ${exitY}, ${routeX2} ${targetY}`;
+          } else {
+            d = curveD(curve);
+          }
         }
 
         const isDashed = style === 'dashed';
         const act = focusId && (a === focusId || b === focusId);
         const dim = (focusId && !act) || (st.filter !== 'all' && elA.dataset.t !== st.filter && elB.dataset.t !== st.filter);
+        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        halo.setAttribute('d', d);
+        halo.setAttribute('class', 'edge-halo');
+        grp.appendChild(halo);
+
         const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         p.setAttribute('d', d);
         p.setAttribute('class', 'edge-path' + (isDashed ? ' dashed' : '') + (act ? ' active' : (dim ? ' dimmed' : '')));
