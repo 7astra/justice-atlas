@@ -5,11 +5,26 @@
   把哲学问题拆开看，让观点之间的联系浮现出来。
 </p>
 
+## 🚀 想直接体验？从这里打开
+
+<h2 align="center"><a href="https://7astra.github.io/justice-atlas/">👉 点击这里，打开 Justice Atlas 在线版</a></h2>
+
+<p align="center">
+  <strong>不需要懂 GitHub · 不需要下载代码 · 不需要安装软件</strong><br/>
+  点击上面的入口，就能直接进入完整的交互式网站。
+</p>
+
 <p align="center">
   <a href="https://7astra.github.io/justice-atlas/">
-    <img src="https://img.shields.io/badge/🌐_Live_Demo-立即探索图谱-28675B?style=for-the-badge" alt="Live Demo — 立即探索图谱" />
+    <img src="https://img.shields.io/badge/OPEN_LIVE_SITE-立即进入在线版-28675B?style=for-the-badge" alt="点击打开 Justice Atlas 在线版" />
   </a>
 </p>
+
+<details>
+  <summary>如果上面的按钮无法打开，点这里查看网址</summary>
+
+  https://7astra.github.io/justice-atlas/
+</details>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-64748b?style=flat-square" alt="Code license: MIT" /></a>
@@ -26,11 +41,13 @@
 
 哲学不只是记住某位思想家的结论，也是在案例、直觉、反例与论证之间不断追问。**Justice Atlas** 希望把这种思考过程变成一张可以亲自探索的地图。
 
-## 🚀 先体验，再了解
+## 🧭 打开网站后，怎么玩？
 
-**[打开 Justice Atlas 在线图谱 →](https://7astra.github.io/justice-atlas/)**
+1. **选择章节**：从页面顶部的 EP 01–EP 12 中选择一个主题。
+2. **点击节点**：点选图谱中的卡片，展开详细解释，并查看相关节点。
+3. **切换视角**：点击「流派总览」，从整体上比较不同哲学立场。
 
-无需安装，打开网页即可探索。
+你不必先读完下面所有介绍。直接打开网站，边看边探索就可以。
 
 ## 🗺️ 这是一张怎样的地图？
 
