@@ -22,8 +22,8 @@
       <strong>类图谱节点</strong>
     </td>
     <td align="center" width="33%">
-      <h2>∞</h2>
-      <strong>思考与连接</strong>
+      <h2>2</h2>
+      <strong>浏览视角</strong>
     </td>
   </tr>
 </table>
