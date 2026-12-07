@@ -182,11 +182,17 @@
   }
   .node-title { font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ink); }
   .node-toggle {
-    flex: 0 0 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border);
-    background: var(--card); color: var(--ink-muted); font-size: 15px; line-height: 22px;
-    text-align: center; transition: transform 0.22s;
+    flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--card); color: var(--ink-muted);
+    display: inline-flex; align-items: center; justify-content: center;
   }
-  .node.expanded .node-toggle { transform: rotate(45deg); color: var(--ink); }
+  .node-toggle::before {
+    content: ""; width: 7px; height: 7px; margin-top: -3px;
+    border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor;
+    transform: rotate(45deg); transition: transform 0.22s ease;
+  }
+  .node.expanded .node-toggle { color: var(--ink); }
+  .node.expanded .node-toggle::before { transform: translateY(3px) rotate(225deg); }
   .node-brief { margin-top: 6px; font-size: 13px; color: var(--ink-body); }
   .node-detail-wrap {
     display: grid; grid-template-rows: 0fr;
@@ -952,7 +958,7 @@
             const srcHtml = n.src ? `<span class="src-badge">${n.src}</span>` : '';
             return `<article id="${n.id}" class="node t-${n.t}" data-t="${n.t}" tabindex="0" role="button" aria-expanded="false">` +
               `<div class="node-top"><div><div class="node-meta"><span class="node-badge">${n.b}</span>${srcHtml}</div><h3 class="node-title">${n.h}</h3></div>` +
-              `<span class="node-toggle">+</span></div>` +
+              `<span class="node-toggle" aria-hidden="true"></span></div>` +
               `<p class="node-brief">${n.s}</p>` +
               `<div class="node-detail-wrap"><div class="node-detail-inner"><div class="node-detail">${n.d}</div></div></div>` +
             `</article>`;
