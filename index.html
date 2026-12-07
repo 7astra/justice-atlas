@@ -1024,21 +1024,68 @@
       ep.edges.forEach(([a, b, style]) => {
         const elA = $(a), elB = $(b);
         if (!elA || !elB) return;
-        const rA = elA.getBoundingClientRect(), rB = elB.getBoundingClientRect();
-        const sameRow = Math.abs(rA.top - rB.top) < 40;
+        const toLocalRect = (rect) => ({
+          left: rect.left - cRect.left,
+          right: rect.right - cRect.left,
+          top: rect.top - cRect.top,
+          bottom: rect.bottom - cRect.top,
+          width: rect.width,
+          height: rect.height
+        });
+        const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+        const aRect = toLocalRect(elA.getBoundingClientRect());
+        const bRect = toLocalRect(elB.getBoundingClientRect());
+        const centerAX = (aRect.left + aRect.right) / 2;
+        const centerAY = (aRect.top + aRect.bottom) / 2;
+        const centerBX = (bRect.left + bRect.right) / 2;
+        const centerBY = (bRect.top + bRect.bottom) / 2;
+        const verticalOverlap = Math.min(aRect.bottom, bRect.bottom) - Math.max(aRect.top, bRect.top);
+        const sameRow = verticalOverlap > 0 && Math.abs(aRect.top - bRect.top) < 40;
         let d;
+
         if (sameRow) {
-          const leftToRight = rA.left < rB.left;
-          const x1 = (leftToRight ? rA.right : rA.left) - cRect.left;
-          const y1 = rA.top - cRect.top + rA.height / 2;
-          const x2 = (leftToRight ? rB.left - 5 : rB.right + 5) - cRect.left;
-          const y2 = rB.top - cRect.top + rB.height / 2;
-          d = `M ${x1} ${y1} L ${x2} ${y2}`;
+          // 同排节点：从相对的左右边缘连接，避免穿过节点卡片。
+          const leftToRight = centerBX >= centerAX;
+          const x1 = leftToRight ? aRect.right : aRect.left;
+          const x2 = leftToRight ? bRect.left - 5 : bRect.right + 5;
+          const y1 = centerAY, y2 = centerBY;
+          const span = Math.abs(x2 - x1);
+          const bend = Math.min(24, span * 0.32);
+          const direction = leftToRight ? 1 : -1;
+          d = `M ${x1} ${y1} C ${x1 + direction * bend} ${y1}, ${x2 - direction * bend} ${y2}, ${x2} ${y2}`;
         } else {
-          const x1 = rA.left - cRect.left + rA.width / 2, y1 = rA.bottom - cRect.top;
-          const x2 = rB.left - cRect.left + rB.width / 2, y2 = rB.top - cRect.top - 5;
-          const dy = Math.max(22, Math.abs(y2 - y1) * 0.48);
-          d = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+          // 跨行节点：先判断上下关系，再优先使用两张卡片的水平重叠区域。
+          const targetBelow = centerBY >= centerAY;
+          const y1 = targetBelow ? aRect.bottom : aRect.top;
+          const y2 = targetBelow ? bRect.top - 5 : bRect.bottom + 5;
+          const overlapLeft = Math.max(aRect.left, bRect.left);
+          const overlapRight = Math.min(aRect.right, bRect.right);
+          const overlapWidth = overlapRight - overlapLeft;
+          let x1, x2, c1x, c2x;
+
+          if (overlapWidth > 0) {
+            // 有水平重叠：在重叠区内选择共同锚点，形成短而自然的上下连线。
+            const inset = Math.min(10, overlapWidth * 0.2);
+            const sharedX = clamp((centerAX + centerBX) / 2, overlapLeft + inset, overlapRight - inset);
+            x1 = sharedX;
+            x2 = sharedX;
+            const drift = clamp((centerBX - centerAX) * 0.08, -18, 18);
+            c1x = x1 + drift;
+            c2x = x2 + drift;
+          } else {
+            // 无水平重叠：从彼此相向的角点出发，以贝塞尔曲线平滑跨越横向间距。
+            const leftToRight = centerBX >= centerAX;
+            x1 = leftToRight ? aRect.right : aRect.left;
+            x2 = leftToRight ? bRect.left : bRect.right;
+            const dx = x2 - x1;
+            c1x = x1 + dx * 0.34;
+            c2x = x2 - dx * 0.34;
+          }
+
+          const direction = targetBelow ? 1 : -1;
+          const verticalGap = Math.abs(y2 - y1);
+          const bendY = Math.max(18, Math.min(72, verticalGap * 0.46));
+          d = `M ${x1} ${y1} C ${c1x} ${y1 + direction * bendY}, ${c2x} ${y2 - direction * bendY}, ${x2} ${y2}`;
         }
 
         const isDashed = style === 'dashed';
